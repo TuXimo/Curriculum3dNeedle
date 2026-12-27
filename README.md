@@ -4,7 +4,7 @@ Proyecto web independiente desarrollado con Three.js, TypeScript y Vite.
 
 [Ver el portfolio](https://3d.maximobrunetti.com.ar/)
 
-La rama `main` contiene la versión Three.js. GitHub Actions compila cada actualización de esa rama y publica `dist/` en GitHub Pages. La [versión anterior en Needle y Unity](https://github.com/TuXimo/Curriculum3dNeedle/tree/needle-legacy) se conserva en `needle-legacy`.
+La rama `main` contiene la versión Three.js. Netlify compila esa rama y sirve `dist/` en el dominio público. GitHub Actions también publica `dist/` en GitHub Pages. La [versión anterior en Needle y Unity](https://github.com/TuXimo/Curriculum3dNeedle/tree/needle-legacy) se conserva en `needle-legacy`.
 
 ## Ejecutar
 
