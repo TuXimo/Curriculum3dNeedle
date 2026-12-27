@@ -1,13 +1,16 @@
+import { createSky } from './sky';
+import { addLanding } from './island';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { config, asset } from '../config';
-import { addScreens } from './screens';
+import { addScreens, loadScreenTextures } from './screens';
 
 export class World {
   readonly scene = new THREE.Scene();
   readonly renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
   readonly nodes = new Map<string, THREE.Object3D>();
+  readonly skyTime = { value: 0 };
   private root?: THREE.Object3D;
 
   constructor(viewport: HTMLElement) {
@@ -21,11 +24,15 @@ export class World {
   async load(onProgress: (loaded: number, total: number) => void): Promise<void> {
     this.scene.background = new THREE.Color(0x101020);
     const draco = new DRACOLoader().setDecoderPath(asset('draco/'));
-    draco.setWorkerLimit(2);
+    draco.setWorkerLimit(2).preload();
     const loader = new GLTFLoader().setDRACOLoader(draco);
 
     try {
-      const gltf = await loader.loadAsync(asset(config.model), event => onProgress(event.loaded, event.total));
+      const [gltf, textures] = await Promise.all([
+        loader.loadAsync(asset(config.model), event => onProgress(event.loaded, event.total)),
+        loadScreenTextures(),
+        this.addLighting(),
+      ]);
       this.root = gltf.scene;
       this.scene.add(this.root);
       this.root.traverse(object => {
@@ -36,10 +43,13 @@ export class World {
         }
         if (object instanceof THREE.Mesh) {
           for (const material of materials(object)) {
+            // Water already uses alpha blending and has IOR 1. Skip the extra opaque scene pass.
+            if (material.name === 'Water' && material instanceof THREE.MeshPhysicalMaterial) {
+              material.transmission = 0;
+            }
             if (material.name === 'Interaction surface' || material.name.startsWith('Interaction surface_')) {
-              material.transparent = true;
-              material.opacity = 0;
-              material.depthWrite = false;
+              // Keep raycasting active without writing invisible hit boxes to the outline depth pass.
+              material.visible = false;
             }
           }
         }
@@ -47,8 +57,8 @@ export class World {
 
       for (const name of config.hiddenNodes) this.node(name).visible = false;
       this.scene.updateMatrixWorld(true);
-      await addScreens(this);
-      await this.addLighting();
+      addLanding(this);
+      addScreens(this, textures);
       this.scene.updateMatrixWorld(true);
     } finally {
       draco.dispose();
@@ -77,9 +87,7 @@ export class World {
       config.environment.map(face => asset('sky/SkyMidNight_' + face + '.png')),
     );
     sky.colorSpace = THREE.SRGBColorSpace;
-    this.scene.background = sky;
-    this.scene.backgroundBlurriness = 0.05;
-    this.scene.backgroundIntensity = 0.91;
+    createSky(this.renderer, this.scene, this.skyTime);
     this.scene.environment = sky;
     this.scene.environmentIntensity = environmentIntensity;
   }

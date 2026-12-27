@@ -49,7 +49,7 @@ El GLB incluye 424 nodos, geometría Draco, texturas estándar y puntos de refer
 
 ## Iluminación y movimiento ambiental
 
-La escena usa mapeo de tonos lineal y suaviza los bordes en los buffers del posprocesado cuando la resolución y la GPU lo permiten. La exposición, la intensidad de las luces y el bloom se ajustan en `src/config/portfolio.json`. Los colores de las luces se toman del GLB. El fondo estrellado se ajusta en `src/scene/world.ts`.
+La escena usa mapeo de tonos lineal y suaviza los bordes en los buffers del posprocesado cuando la resolución y la GPU lo permiten. La exposición, la intensidad de las luces y el bloom se ajustan en `src/config/portfolio.json`. Los colores de las luces se toman del GLB. El fondo visible se genera en `src/scene/sky.ts`. La nebulosa se calcula una vez al cargar la escena y las estrellas se dibujan aparte. El centelleo respeta la preferencia de movimiento reducido. Las seis imágenes de `public/sky/` se mantienen para la iluminación y los reflejos.
 
 El modelo de producción conserva la geometría Draco del original. Las texturas grandes se recomprimieron en JPEG y WebP. Las del OVNI y el fondo de pantalla tienen un máximo de 1024 px por lado y las del portapapeles, 512 px. La copia de edición `source-assets/curriculum.original.glb` se conserva localmente fuera del repositorio. El modelo optimizado incluido en `public/` alcanza para compilar y ejecutar el proyecto.
 

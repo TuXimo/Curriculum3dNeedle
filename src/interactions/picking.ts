@@ -6,18 +6,17 @@ import type { CameraNavigation } from '../camera/navigation';
 export interface Action {
   title: string;
   target: Target;
+  outlineTarget?: Target;
   run: () => void;
-}
-
-interface BoundAction extends Action {
-  object: THREE.Object3D;
 }
 
 export class Picking {
   private readonly raycaster = new THREE.Raycaster();
   private readonly position = new THREE.Vector2();
-  private actions: BoundAction[] = [];
-  private hovered?: BoundAction;
+  private readonly active = new Map<THREE.Object3D, Action>();
+  private readonly candidates: THREE.Mesh[] = [];
+  private hovered?: Action;
+  private pinned: THREE.Object3D[] = [];
   private pointerDown?: { x: number; y: number; id: number };
 
   constructor(
@@ -43,9 +42,23 @@ export class Picking {
     });
   }
 
-  setActions(actions: Action[]): void {
-    this.actions = actions.map(action => ({ ...action, object: this.world.node(action.target.node) }));
-    this.select(undefined);
+  setActions(actions: Action[], selected: Target[] = []): void {
+    // Visibility changes together with navigation. Keep occluders and invisible hit surfaces.
+    this.active.clear();
+    this.candidates.length = 0;
+    for (const action of actions) {
+      const object = this.world.node(action.target.node);
+      if (!isVisible(object)) continue;
+      this.active.set(object, action);
+      for (const id of action.target.highlight) this.active.set(this.world.node(id), action);
+    }
+    this.world.scene.traverseVisible(object => {
+      if (object instanceof THREE.Mesh) this.candidates.push(object);
+    });
+    this.hovered = undefined;
+    this.world.renderer.domElement.style.cursor = '';
+    this.pinned = this.highlight(selected);
+    this.onHover('', this.pinned);
   }
 
   private readonly move = (event: PointerEvent): void => {
@@ -56,24 +69,18 @@ export class Picking {
     this.select(this.pick(event));
   };
 
-  private pick(event: PointerEvent): BoundAction | undefined {
+  private pick(event: PointerEvent): Action | undefined {
+    if (!this.active.size) return;
     const rect = this.world.renderer.domElement.getBoundingClientRect();
     this.position.set(
       (event.clientX - rect.left) / rect.width * 2 - 1,
       -(event.clientY - rect.top) / rect.height * 2 + 1,
     );
     this.raycaster.setFromCamera(this.position, this.camera.camera);
-    const active = new Map<THREE.Object3D, BoundAction>();
-    for (const action of this.actions) {
-      if (!isVisible(action.object)) continue;
-      active.set(action.object, action);
-      for (const id of action.target.highlight) active.set(this.world.node(id), action);
-    }
-    const intersections = this.raycaster.intersectObjects(this.world.scene.children, true);
+    const intersections = this.raycaster.intersectObjects(this.candidates, false);
     for (const hit of intersections) {
-      if (!isVisible(hit.object)) continue;
       for (let object: THREE.Object3D | null = hit.object; object; object = object.parent) {
-        const action = active.get(object);
+        const action = this.active.get(object);
         if (action) return action;
       }
 
@@ -83,30 +90,28 @@ export class Picking {
     return undefined;
   }
 
-  private select(action?: BoundAction): void {
+  private select(action?: Action): void {
     if (this.hovered === action) return;
     this.hovered = action;
-    this.world.renderer.domElement.style.cursor = action ? 'pointer' : '';
-    if (!action) {
-      this.onHover('', []);
+    this.world.renderer.domElement.style.cursor = action?.title ? 'pointer' : '';
+    if (this.pinned.length || !action?.title) {
+      this.onHover('', this.pinned);
       return;
     }
+    this.onHover(action.title, this.highlight([action.outlineTarget ?? action.target]));
+  }
 
-    const selection: THREE.Object3D[] = [];
-    const roots = action.target.highlight.length
-      ? action.target.highlight.map(id => this.world.node(id))
-      : [action.object];
-    for (const root of roots) {
-      root.traverse(object => {
-        if (object instanceof THREE.Mesh && isRenderable(object)) selection.push(object);
-      });
+  private highlight(targets: Target[]): THREE.Object3D[] {
+    const meshes = new Set<THREE.Object3D>();
+    const collect = (object: THREE.Object3D) => {
+      if (object instanceof THREE.Mesh && isRenderable(object)) meshes.add(object);
+    };
+    for (const target of targets) {
+      const roots = target.highlight.length ? target.highlight : [target.node];
+      for (const id of roots) this.world.node(id).traverse(collect);
+      // Some interaction shells, such as Coup, have only visible siblings.
+      if (targets.length === 1 && !meshes.size) this.world.node(target.node).parent?.traverse(collect);
     }
-    // Some original highlight objects are transparent shells around the real geometry.
-    if (!selection.length) {
-      (action.object.parent ?? action.object).traverse(object => {
-        if (object instanceof THREE.Mesh && isRenderable(object)) selection.push(object);
-      });
-    }
-    this.onHover(action.title, selection);
+    return [...meshes];
   }
 }

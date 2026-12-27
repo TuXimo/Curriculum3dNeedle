@@ -378,7 +378,7 @@
     }
   ],
   "easterEgg": {
-    "title": "Easter Egg",
+    "title": "",
     "targets": [
       {
         "node": "Easter-Egg",
@@ -429,68 +429,13 @@
   "screens": [
     {
       "node": "Wallpaper-71",
-      "kind": "image",
-      "size": [
-        319.68,
-        190.91
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "color": [
-        0,
-        0,
-        0,
-        1
-      ],
-      "depth": 0
-    },
-    {
-      "node": "Title-72",
-      "kind": "text",
-      "size": [
-        319.68,
-        85.36
-      ],
-      "center": [
-        0,
-        -42.68
-      ],
-      "color": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "depth": 1,
-      "text": "Máximo Brunetti",
-      "fontSize": 38,
-      "alignment": 4,
-      "bold": false
-    },
-    {
-      "node": "Title-1",
-      "kind": "text",
-      "size": [
-        208.740021,
-        59.75
-      ],
-      "center": [
-        0,
-        29.875
-      ],
-      "color": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "depth": 2,
-      "text": "Game Developer",
-      "fontSize": 25,
-      "alignment": 4,
-      "bold": false
+      "kind": "billboard",
+      "size": [319.68, 190.91],
+      "center": [0, 0],
+      "color": [1, 1, 1, 1],
+      "depth": 0,
+      "text": "Máximo\nBrunetti",
+      "subtitle": "Game Developer"
     },
     {
       "node": "Wallpaper-287",

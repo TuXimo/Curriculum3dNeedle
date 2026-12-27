@@ -31,6 +31,7 @@ export interface Screen {
   color: number[];
   depth: number;
   text?: string;
+  subtitle?: string;
   fontSize?: number;
   alignment?: number;
   bold?: boolean;

@@ -20,6 +20,7 @@ export function createAmbientMotion(world: World) {
   let time = 0;
   return (delta: number) => {
     time += delta;
+    world.skyTime.value = time;
     // This part of the GLB uses local Z for altitude and is scaled by 25.
     ship.position.z = restZ + 0.009 * Math.sin(time * 0.85);
     ring.rotateZ(delta * 0.16);

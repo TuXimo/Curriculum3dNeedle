@@ -1,3 +1,4 @@
+import { billboardTexture } from './billboard';
 import * as THREE from 'three';
 import { config, asset } from '../config';
 import type { Screen } from '../config/types';
@@ -49,7 +50,7 @@ function textTexture(screen: Screen): THREE.CanvasTexture {
   return texture;
 }
 
-export async function addScreens(world: World): Promise<void> {
+export async function loadScreenTextures(): Promise<Map<string, THREE.Texture>> {
   const loader = new THREE.TextureLoader();
   const textures = new Map<string, Promise<THREE.Texture>>();
   for (const element of config.screens) {
@@ -58,12 +59,17 @@ export async function addScreens(world: World): Promise<void> {
     }
   }
 
+  return new Map(await Promise.all(Array.from(textures, async ([path, texture]) => [path, await texture] as const)));
+}
+
+export function addScreens(world: World, textures: Map<string, THREE.Texture>): void {
   for (const element of config.screens) {
     const [width, height] = element.size;
     const [x, y] = element.center;
     const isText = element.kind === 'text';
-    let texture: THREE.Texture | null = isText ? textTexture(element) : null;
-    if (element.image) texture = await textures.get(element.image)!;
+    const isSign = element.kind === 'billboard';
+    let texture: THREE.Texture | null = isSign ? billboardTexture(element) : isText ? textTexture(element) : null;
+    if (element.image) texture = textures.get(element.image)!;
     if (texture) {
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = Math.min(4, world.renderer.capabilities.getMaxAnisotropy());
@@ -72,8 +78,8 @@ export async function addScreens(world: World): Promise<void> {
       color: isText ? 0xffffff : new THREE.Color().fromArray(element.color),
       map: texture,
       opacity: isText ? 1 : element.color[3],
-      transparent: true,
-      depthWrite: false,
+      transparent: !isSign,
+      depthWrite: isSign,
       side: THREE.DoubleSide,
       toneMapped: false,
     });

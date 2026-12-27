@@ -41,37 +41,73 @@ async function start(): Promise<void> {
     const msaa = samples.find(count => count <= 4) ?? 0;
     composer.addPass(new RenderPass(world.scene, camera.camera));
     const outline = new OutlinePass(new THREE.Vector2(1, 1), world.scene, camera.camera);
-    outline.edgeStrength = 4;
-    outline.edgeGlow = 0.3;
-    outline.edgeThickness = 1;
-    outline.visibleEdgeColor.set(0xffffff);
-    outline.hiddenEdgeColor.set(0x202038);
+    outline.edgeGlow = 0.12;
+    outline.visibleEdgeColor.set(0x8cefff);
+    outline.hiddenEdgeColor.set(0x000000);
     composer.addPass(outline);
     const bloom = config.lighting.bloom;
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), bloom.strength, bloom.radius, bloom.threshold));
-    composer.addPass(new OutputPass());
+    const glow = new UnrealBloomPass(new THREE.Vector2(1, 1), bloom.strength, bloom.radius, bloom.threshold);
+    // The bloom filters only draw fullscreen quads.
+    for (const target of [glow.renderTargetBright, ...glow.renderTargetsHorizontal, ...glow.renderTargetsVertical]) {
+      target.depthBuffer = false;
+    }
+    composer.addPass(glow);
+    const output = new OutputPass();
+    // All preceding passes work in place. Keep using the same HDR buffer across frames.
+    output.needsSwap = false;
+    composer.addPass(output);
+
+    const clock = new THREE.Clock();
+    const animate = createAmbientMotion(world);
+    let pending = false;
+    function requestFrame(): void {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(render);
+    }
+
+    function render(): void {
+      pending = false;
+      const delta = Math.min(clock.getDelta(), 0.1);
+      camera.update(delta);
+      if (!camera.reducedMotion.matches) animate(delta);
+      composer.render(delta);
+      if (!camera.reducedMotion.matches || camera.moving) requestFrame();
+    }
+
+    camera.controls.addEventListener('change', requestFrame);
+    camera.reducedMotion.addEventListener('change', requestFrame);
+    world.renderer.domElement.addEventListener('webglcontextrestored', requestFrame);
 
     picking = new Picking(world, camera, (title, selection) => {
       ui.setHover(title);
       outline.selectedObjects = selection;
+      requestFrame();
     });
     function resize(): void {
       const width = ui.viewport.clientWidth;
       const height = ui.viewport.clientHeight;
       world.renderer.setSize(width, height);
       const useMSAA = world.renderer.getPixelRatio() === 1 && width * height <= 3840 * 1080;
-      composer.renderTarget1.samples = composer.renderTarget2.samples = useMSAA ? msaa : 0;
+      composer.readBuffer.samples = useMSAA ? msaa : 0;
       composer.setSize(width, height);
       camera.resize(width, height);
+      requestFrame();
     }
     new ResizeObserver(resize).observe(ui.viewport);
     resize();
 
     function actionsFor(item: Item, run: () => void): Action[] {
-      return item.targets.map(target => ({ title: item.title, target, run }));
+      // The first target is the destination in the scene. Terminal buttons point to it too.
+      const outlineTarget = item.targets[0];
+      return item.targets.map(target => ({ title: item.title, target, outlineTarget, run }));
     }
 
     function update(): void {
+      const selectedProject = sectionIndex >= 0 && config.sections[sectionIndex].id === 'projects'
+        ? config.sections[sectionIndex].items[itemIndex] : undefined;
+      outline.edgeStrength = selectedProject ? 5 : 2.6;
+      outline.edgeThickness = selectedProject ? 2 : 1;
       if (egg) {
         ui.showView(config.easterEgg.title, undefined, -1, 0);
         picking.setActions([]);
@@ -101,7 +137,7 @@ async function start(): Promise<void> {
           ...(section.id === 'about' ? config.exitTargets.map(target => ({
             title: 'Exit', target, run: goHome,
           })) : []),
-        ]);
+        ], selectedProject?.targets);
       }
     }
 
@@ -155,14 +191,6 @@ async function start(): Promise<void> {
 
     ui.ready();
     update();
-    const clock = new THREE.Clock();
-    const animate = createAmbientMotion(world);
-    world.renderer.setAnimationLoop(() => {
-      const delta = Math.min(clock.getDelta(), 0.1);
-      camera.update(delta);
-      if (!camera.reducedMotion.matches) animate(delta);
-      composer.render();
-    });
   } catch (error) {
     console.error(error);
     ui.error('Unable to load the 3D portfolio. Please try again.');

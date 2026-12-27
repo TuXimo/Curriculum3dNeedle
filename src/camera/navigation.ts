@@ -107,7 +107,7 @@ export class CameraNavigation {
 
     // The two signs span about 36 world units at a depth of 21 from the home anchor.
     const halfWidth = this.camera.aspect * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const offset = THREE.MathUtils.clamp(18 / halfWidth - 21, 0, 36);
+    const offset = THREE.MathUtils.clamp(18 / halfWidth - 21, 2.6, 36);
     if (this.transition?.view === config.home) {
       this.dolly(this.transition.to, this.transition.toTarget, offset - this.homeOffset);
     } else if (!this.transition && this.atHome) {
