@@ -1,0 +1,1006 @@
+{
+  "model": "models/curriculum.glb",
+  "environment": [
+    "Right",
+    "Left",
+    "Top",
+    "Bottom",
+    "Back",
+    "Front"
+  ],
+  "camera": {
+    "fov": 60,
+    "near": 0.03,
+    "far": 125,
+    "transitionSeconds": 1
+  },
+  "lighting": {
+    "skyColor": [
+      0.0419294424,
+      0.055926986,
+      0.5698112
+    ],
+    "groundColor": [
+      0.00668240245,
+      0,
+      0.08018868
+    ],
+    "ambientIntensity": 1.95,
+    "lightIntensityScale": 1,
+    "environmentIntensity": 0.9,
+    "exposure": 1,
+    "bloom": {
+      "strength": 0.25,
+      "radius": 0.39,
+      "threshold": 0.96
+    }
+  },
+  "home": {
+    "position": "Camera-View",
+    "target": "LookAt",
+    "rotate": false,
+    "autoRotate": true,
+    "speed": 0.05,
+    "azimuth": -0.26
+  },
+  "sections": [
+    {
+      "id": "about",
+      "title": "About Me",
+      "view": {
+        "position": "About-Me-View",
+        "target": "About-Me-Pov",
+        "rotate": false,
+        "autoRotate": true,
+        "speed": 0.35
+      },
+      "targets": [
+        {
+          "node": "About-Me-Trigger",
+          "highlight": [
+            "Pergolini",
+            "Escritorio",
+            "Pared",
+            "odesd2_c5_bar_stool"
+          ]
+        },
+        {
+          "node": "Button-408",
+          "highlight": [
+            "imagetostl_mesh0-410",
+            "imagetostl_mesh1-411",
+            "imagetostl_mesh2-412",
+            "imagetostl_mesh3-413",
+            "imagetostl_mesh4-414",
+            "imagetostl_mesh5-415",
+            "imagetostl_mesh6-416",
+            "imagetostl_mesh7-417",
+            "imagetostl_mesh8-418",
+            "imagetostl_mesh9-419",
+            "imagetostl_mesh10-420",
+            "imagetostl_mesh11-421",
+            "imagetostl_mesh12-422",
+            "imagetostl_mesh13-423"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "title": "Laptop",
+          "view": {
+            "position": "Laptop-View",
+            "target": "Target-283",
+            "rotate": true,
+            "autoRotate": false,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "Laptop",
+              "highlight": [
+                "Outline",
+                "Cube-294"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Degree",
+          "view": {
+            "position": "Title-View",
+            "target": "Quad-325",
+            "rotate": true,
+            "autoRotate": true,
+            "speed": 0.1
+          },
+          "targets": [
+            {
+              "node": "Degree",
+              "highlight": [
+                "Degree",
+                "Quad-325"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Notepad",
+          "view": {
+            "position": "Notepad-View",
+            "target": "Notepad",
+            "rotate": true,
+            "autoRotate": true,
+            "speed": 0.1
+          },
+          "targets": [
+            {
+              "node": "Notepad",
+              "highlight": [
+                "notepad_bottom-296",
+                "notepad_top-321"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "view": {
+        "position": "Projects-View",
+        "target": "Projects-Pov",
+        "rotate": true,
+        "autoRotate": true,
+        "speed": 0.6
+      },
+      "targets": [
+        {
+          "node": "Projects-Trigger",
+          "highlight": [
+            "yuvarlaküs-002-98"
+          ]
+        },
+        {
+          "node": "Button-389",
+          "highlight": [
+            "imagetostl_mesh0-391",
+            "imagetostl_mesh1-392",
+            "imagetostl_mesh2-393",
+            "imagetostl_mesh3-394",
+            "imagetostl_mesh4-395",
+            "imagetostl_mesh5-396",
+            "imagetostl_mesh6-397",
+            "imagetostl_mesh7-398",
+            "imagetostl_mesh8-399",
+            "imagetostl_mesh9-400",
+            "imagetostl_mesh10-401",
+            "imagetostl_mesh11-402",
+            "imagetostl_mesh12-403",
+            "imagetostl_mesh13-404",
+            "imagetostl_mesh14-405",
+            "imagetostl_mesh15-406"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "title": "Proyecto Unreal",
+          "view": {
+            "position": "Proyecto-Unreal-Pov",
+            "target": "Target-133",
+            "rotate": false,
+            "autoRotate": true,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "Proyecto-Unreal",
+              "highlight": [
+                "Stand_Logo",
+                "Stand_Part_1",
+                "Stand_Part_2",
+                "Front_Part",
+                "Front_Part_Logo",
+                "Rings",
+                "Ball_Part"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "School Earthquake Simulator",
+          "view": {
+            "position": "School-Earthquake-Simulator-Pov",
+            "target": "Target-136",
+            "rotate": false,
+            "autoRotate": true,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "School-Earthquake-Simulator",
+              "highlight": [
+                "notepad",
+                "notepad_bottom-138",
+                "notepad_top-139"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Monitor",
+          "view": {
+            "position": "Monitor-Pov",
+            "target": "Target-143",
+            "rotate": false,
+            "autoRotate": true,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "Monitor",
+              "highlight": [
+                "Mesh"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TightTrope Walker",
+          "view": {
+            "position": "TightTrope-Pov",
+            "target": "Target-252",
+            "rotate": false,
+            "autoRotate": true,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "TightTrope-Walker",
+              "highlight": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact Me",
+      "view": {
+        "position": "Contact-Me-View",
+        "target": "Contact-Pov",
+        "rotate": true,
+        "autoRotate": true,
+        "speed": 0.35
+      },
+      "targets": [
+        {
+          "node": "Contact-Me-Trigger",
+          "highlight": [
+            "Ovni",
+            "Panel"
+          ]
+        },
+        {
+          "node": "Button-368",
+          "highlight": [
+            "imagetostl_mesh0-370",
+            "imagetostl_mesh1-371",
+            "imagetostl_mesh2-372",
+            "imagetostl_mesh3-373",
+            "imagetostl_mesh4-374",
+            "imagetostl_mesh5-375",
+            "imagetostl_mesh6-376",
+            "imagetostl_mesh7-377",
+            "imagetostl_mesh8-378",
+            "imagetostl_mesh9-379",
+            "imagetostl_mesh10-380",
+            "imagetostl_mesh11-381",
+            "imagetostl_mesh12-382",
+            "imagetostl_mesh13-383",
+            "imagetostl_mesh14-384",
+            "imagetostl_mesh15-385",
+            "imagetostl_mesh16",
+            "imagetostl_mesh17"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "title": "Contact",
+          "view": {
+            "position": "putito-Pov",
+            "target": "Sphere",
+            "rotate": true,
+            "autoRotate": true,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "XD",
+              "highlight": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coup",
+      "title": "Coup",
+      "view": {
+        "position": "Coup-View",
+        "target": "pov",
+        "rotate": true,
+        "autoRotate": true,
+        "speed": 0.35
+      },
+      "targets": [
+        {
+          "node": "Coup-Trigger",
+          "highlight": []
+        }
+      ],
+      "items": [
+        {
+          "title": "Boat",
+          "view": {
+            "position": "Boat-View",
+            "target": "Boat",
+            "rotate": true,
+            "autoRotate": true,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "Boat",
+              "highlight": []
+            }
+          ]
+        },
+        {
+          "title": "Beer",
+          "view": {
+            "position": "Beer-View",
+            "target": "Beer",
+            "rotate": true,
+            "autoRotate": true,
+            "speed": 0.35
+          },
+          "targets": [
+            {
+              "node": "Beer",
+              "highlight": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "easterEgg": {
+    "title": "Easter Egg",
+    "targets": [
+      {
+        "node": "Easter-Egg",
+        "highlight": []
+      }
+    ],
+    "view": {
+      "position": "Geo-View",
+      "target": "Box005",
+      "rotate": true,
+      "autoRotate": true,
+      "speed": 0.35
+    },
+    "reveal": "Skeleton"
+  },
+  "dismissPlay": {
+    "targets": [
+      {
+        "node": "Contorno",
+        "highlight": [
+          "imagetostl_mesh0-359",
+          "imagetostl_mesh1-360",
+          "imagetostl_mesh2-361",
+          "imagetostl_mesh3-362",
+          "imagetostl_mesh4-363",
+          "imagetostl_mesh5-364",
+          "imagetostl_mesh6-365",
+          "imagetostl_mesh7-366"
+        ]
+      }
+    ],
+    "hide": "Play"
+  },
+  "exitTargets": [
+    {
+      "node": "Exit-Sign",
+      "highlight": []
+    }
+  ],
+  "hiddenNodes": [
+    "yuvarlaküs-002-96",
+    "Directional-Light",
+    "Skeleton",
+    "Cube-65",
+    "Cupula",
+    "Armature"
+  ],
+  "screens": [
+    {
+      "node": "Wallpaper-71",
+      "kind": "image",
+      "size": [
+        319.68,
+        190.91
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 0
+    },
+    {
+      "node": "Title-72",
+      "kind": "text",
+      "size": [
+        319.68,
+        85.36
+      ],
+      "center": [
+        0,
+        -42.68
+      ],
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "depth": 1,
+      "text": "Máximo Brunetti",
+      "fontSize": 38,
+      "alignment": 4,
+      "bold": false
+    },
+    {
+      "node": "Title-1",
+      "kind": "text",
+      "size": [
+        208.740021,
+        59.75
+      ],
+      "center": [
+        0,
+        29.875
+      ],
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "depth": 2,
+      "text": "Game Developer",
+      "fontSize": 25,
+      "alignment": 4,
+      "bold": false
+    },
+    {
+      "node": "Wallpaper-287",
+      "kind": "image",
+      "size": [
+        337.76,
+        190.91
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0.101044178,
+        0.101044178,
+        0.101044178,
+        1
+      ],
+      "depth": 0,
+      "image": "textures/wallpaper.jpg"
+    },
+    {
+      "node": "Title-289",
+      "kind": "text",
+      "size": [
+        317.76,
+        53.590004
+      ],
+      "center": [
+        0,
+        -26.795002
+      ],
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "depth": 2,
+      "text": "Máximo Octavio Brunetti\nGame Developer",
+      "fontSize": 13,
+      "alignment": 4,
+      "bold": false
+    },
+    {
+      "node": "Image-290",
+      "kind": "image",
+      "size": [
+        317.76,
+        53.590004
+      ],
+      "center": [
+        0,
+        26.795002
+      ],
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "depth": 3
+    },
+    {
+      "node": "Text-Legacy-292",
+      "kind": "text",
+      "size": [
+        317.76,
+        117.320007
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "depth": 5,
+      "text": "As a professional game development technician, I have specialized skills in game design, programming, and production. \n\nI have in-depth knowledge of the technologies and tools used to create high-quality video games, especially Unity.",
+      "fontSize": 12,
+      "alignment": 0,
+      "bold": false
+    },
+    {
+      "node": "Title-302",
+      "kind": "text",
+      "size": [
+        277.688416,
+        30.0186882
+      ],
+      "center": [
+        0,
+        -15.0093441
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 2,
+      "text": "<b>SKILLS\r</b>",
+      "fontSize": 18,
+      "alignment": 4,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-304",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 4,
+      "text": "-C#",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-3-305",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 5,
+      "text": "-Unity",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-6",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 6,
+      "text": "-ShaderLab",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-1-307",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 7,
+      "text": "-Blender",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-4",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 8,
+      "text": "-GIT",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-7",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 9,
+      "text": "-Github/Gitlab",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-2",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 10,
+      "text": "-Visual Studio 2022",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-5",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 11,
+      "text": "-JetBrains Rider",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-8",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 12,
+      "text": "-Visual Code",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-9",
+      "kind": "text",
+      "size": [
+        223.5,
+        30.02
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 13,
+      "text": "-<b>English level:</b> B1",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Title-316",
+      "kind": "text",
+      "size": [
+        277.688416,
+        30.0186768
+      ],
+      "center": [
+        0,
+        -15.0093384
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 16,
+      "text": "<b>EDUCATION\r</b>",
+      "fontSize": 18,
+      "alignment": 4,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-318",
+      "kind": "text",
+      "size": [
+        221.5,
+        16.02232
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 18,
+      "text": "<b>Video Game Development Technician: </b>\n",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-1-319",
+      "kind": "text",
+      "size": [
+        221.5,
+        48.0669556
+      ],
+      "center": [
+        0,
+        -24.0334778
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 19,
+      "text": "https://um.edu.ar/carreras/\ntecnicatura-en-desarrollo\n-de-videojuegos\n\n\n\n\n",
+      "fontSize": 10,
+      "alignment": 3,
+      "bold": false
+    },
+    {
+      "node": "Text-Legacy-3-320",
+      "kind": "text",
+      "size": [
+        221.5,
+        29
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "depth": 20,
+      "text": "<b>UNIVERSITY OF MENDOZA\r\r</b>\n(March 2020 - March 2023)\r",
+      "fontSize": 10,
+      "alignment": 0,
+      "bold": false
+    },
+    {
+      "node": "image-348",
+      "kind": "image",
+      "size": [
+        1150.1,
+        383.6
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0.006,
+        0.79,
+        0.95,
+        1
+      ],
+      "depth": 2,
+      "image": "textures/rectangle.png"
+    },
+    {
+      "node": "image-350",
+      "kind": "image",
+      "size": [
+        1150.1,
+        383.6
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0.006,
+        0.79,
+        0.95,
+        1
+      ],
+      "depth": 4,
+      "image": "textures/rectangle.png"
+    },
+    {
+      "node": "image-352",
+      "kind": "image",
+      "size": [
+        1150.1,
+        383.6
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0.006,
+        0.79,
+        0.95,
+        1
+      ],
+      "depth": 6,
+      "image": "textures/rectangle.png"
+    },
+    {
+      "node": "image-354",
+      "kind": "image",
+      "size": [
+        1150.1,
+        383.6
+      ],
+      "center": [
+        0,
+        0
+      ],
+      "color": [
+        0.006,
+        0.79,
+        0.95,
+        1
+      ],
+      "depth": 8,
+      "image": "textures/rectangle.png"
+    }
+  ]
+}
