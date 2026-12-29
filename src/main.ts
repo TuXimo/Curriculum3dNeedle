@@ -11,6 +11,8 @@ import { World } from './scene/world';
 import { CameraNavigation } from './camera/navigation';
 import { Picking, type Action } from './interactions/picking';
 import { PortfolioUI } from './ui/portfolio-ui';
+import { createLaptop } from './ui/laptop';
+import { createDesk } from './scene/desk';
 import './style.css';
 
 async function start(): Promise<void> {
@@ -57,6 +59,8 @@ async function start(): Promise<void> {
     output.needsSwap = false;
     composer.addPass(output);
 
+    const laptop = createLaptop(ui.viewport);
+    const desk = createDesk(world, requestFrame);
     const clock = new THREE.Clock();
     const animate = createAmbientMotion(world);
     let pending = false;
@@ -70,6 +74,8 @@ async function start(): Promise<void> {
       pending = false;
       const delta = Math.min(clock.getDelta(), 0.1);
       camera.update(delta);
+      laptop(config.sections[sectionIndex]?.items[itemIndex]?.view.position === 'Laptop-View', camera);
+      desk.update(delta, camera.reducedMotion.matches);
       if (!camera.reducedMotion.matches) animate(delta);
       composer.render(delta);
       if (!camera.reducedMotion.matches || camera.moving) requestFrame();
@@ -133,6 +139,7 @@ async function start(): Promise<void> {
         const section = config.sections[sectionIndex];
         ui.showView(section.title, section.items[itemIndex]?.title, itemIndex, section.items.length);
         picking.setActions([
+          ...(section.id === 'about' && itemIndex === -1 ? desk.actions : []),
           ...section.items.flatMap((item, index) => actionsFor(item, () => openItem(index))),
           ...(section.id === 'about' ? config.exitTargets.map(target => ({
             title: 'Exit', target, run: goHome,

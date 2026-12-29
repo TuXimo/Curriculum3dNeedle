@@ -19,6 +19,7 @@ export class CameraNavigation {
   readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   private autoRotate = false;
   private homeTime = 0;
+  private currentView = config.home;
   private atHome = false;
   private homeOffset = 0;
   private transition?: Transition;
@@ -33,6 +34,7 @@ export class CameraNavigation {
   }
 
   private apply(view: View): void {
+    this.currentView = view;
     this.controls.enableRotate = view.rotate;
     this.autoRotate = view.autoRotate;
     this.atHome = view === config.home;
@@ -48,6 +50,7 @@ export class CameraNavigation {
   goTo(view: View, immediate = false): void {
     const to = this.world.position(view.position);
     const toTarget = this.world.position(view.target);
+    this.frameDesk(view, to, toTarget);
     if (view.azimuth) to.sub(toTarget).applyAxisAngle(new THREE.Vector3(0, 1, 0), view.azimuth).add(toTarget);
     if (view === config.home) this.dolly(to, toTarget, this.homeOffset);
     if (immediate || this.reducedMotion.matches) {
@@ -95,6 +98,25 @@ export class CameraNavigation {
     }
   }
 
+  private frameDesk(view: View, eye: THREE.Vector3, target: THREE.Vector3): void {
+    const aspect = this.camera.aspect;
+    const tangent = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    if (view.position === 'Laptop-View') {
+      const screen = this.world.node(view.target);
+      const width = 337.76 * screen.getWorldScale(new THREE.Vector3()).x;
+      const distance = width / (2 * tangent * Math.min(0.84 * aspect, 1.026));
+      screen.getWorldDirection(eye).multiplyScalar(-distance).add(target);
+    } else if (view.target === 'DiplomaFrame' || view.target === 'PortraitFrame') {
+      const frame = this.world.node(view.target);
+      const size = new THREE.Box3().setFromObject(frame).getSize(new THREE.Vector3());
+      const distance = Math.max(size.x / (aspect * 0.87), size.y / 0.64) / (2 * tangent);
+      frame.getWorldDirection(eye).multiplyScalar(-distance).add(target);
+    } else if (view.position === 'About-Me-View') {
+      target.set(14.44, 2.44, -14.45);
+      eye.set(-0.21, 0.48, -1).setLength(Math.max(4.16, 2.65 / (aspect * tangent))).add(target);
+    }
+  }
+
   private dolly(position: THREE.Vector3, target: THREE.Vector3, distance: number): void {
     const radius = position.distanceTo(target);
     position.sub(target).setLength(radius + distance).add(target);
@@ -104,6 +126,12 @@ export class CameraNavigation {
     this.camera.aspect = width / Math.max(1, height);
     this.camera.fov = config.camera.fov + Math.max(0, 1 - this.camera.aspect) * 40;
     this.camera.updateProjectionMatrix();
+
+    if (this.transition) {
+      this.frameDesk(this.transition.view, this.transition.to, this.transition.toTarget);
+    } else {
+      this.frameDesk(this.currentView, this.camera.position, this.controls.target);
+    }
 
     // The two signs span about 36 world units at a depth of 21 from the home anchor.
     const halfWidth = this.camera.aspect * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));

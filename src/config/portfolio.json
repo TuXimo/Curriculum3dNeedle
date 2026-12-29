@@ -51,7 +51,7 @@
         "position": "About-Me-View",
         "target": "About-Me-Pov",
         "rotate": false,
-        "autoRotate": true,
+        "autoRotate": false,
         "speed": 0.35
       },
       "targets": [
@@ -89,8 +89,8 @@
           "title": "Laptop",
           "view": {
             "position": "Laptop-View",
-            "target": "Target-283",
-            "rotate": true,
+            "target": "Wallpaper-287",
+            "rotate": false,
             "autoRotate": false,
             "speed": 0.35
           },
@@ -108,19 +108,26 @@
           "title": "Degree",
           "view": {
             "position": "Title-View",
-            "target": "Quad-325",
-            "rotate": true,
-            "autoRotate": true,
-            "speed": 0.1
+            "target": "DiplomaFrame",
+            "rotate": false,
+            "autoRotate": false,
+            "speed": 0
           },
           "targets": [
-            {
-              "node": "Degree",
-              "highlight": [
-                "Degree",
-                "Quad-325"
-              ]
-            }
+            { "node": "DiplomaFrame", "highlight": [] }
+          ]
+        },
+        {
+          "title": "Portrait",
+          "view": {
+            "position": "About-Me-View",
+            "target": "PortraitFrame",
+            "rotate": false,
+            "autoRotate": false,
+            "speed": 0
+          },
+          "targets": [
+            { "node": "PortraitFrame", "highlight": [] }
           ]
         },
         {
@@ -448,79 +455,9 @@
         0,
         0
       ],
-      "color": [
-        0.101044178,
-        0.101044178,
-        0.101044178,
-        1
-      ],
+      "color": [1, 1, 1, 1],
       "depth": 0,
-      "image": "textures/wallpaper.jpg"
-    },
-    {
-      "node": "Title-289",
-      "kind": "text",
-      "size": [
-        317.76,
-        53.590004
-      ],
-      "center": [
-        0,
-        -26.795002
-      ],
-      "color": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "depth": 2,
-      "text": "Máximo Octavio Brunetti\nGame Developer",
-      "fontSize": 13,
-      "alignment": 4,
-      "bold": false
-    },
-    {
-      "node": "Image-290",
-      "kind": "image",
-      "size": [
-        317.76,
-        53.590004
-      ],
-      "center": [
-        0,
-        26.795002
-      ],
-      "color": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "depth": 3
-    },
-    {
-      "node": "Text-Legacy-292",
-      "kind": "text",
-      "size": [
-        317.76,
-        117.320007
-      ],
-      "center": [
-        0,
-        0
-      ],
-      "color": [
-        1,
-        1,
-        1,
-        1
-      ],
-      "depth": 5,
-      "text": "As a professional game development technician, I have specialized skills in game design, programming, and production. \n\nI have in-depth knowledge of the technologies and tools used to create high-quality video games, especially Unity.",
-      "fontSize": 12,
-      "alignment": 0,
-      "bold": false
+      "image": "textures/portfolio.webp"
     },
     {
       "node": "Title-302",
